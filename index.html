@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html> <head> <title>Basic Calculator</title> <style> body { font-family: Arial; text-align: center; margin-top: 100px; background-color: lightblue; }
+
+    .calculator {
+        background: white;
+        padding: 20px;
+        width: 250px;
+        margin: auto;
+        border-radius: 10px;
+    }
+
+    input {
+        width: 90%;
+        height: 40px;
+        font-size: 20px;
+        margin-bottom: 10px;
+        text-align: right;
+    }
+
+    button {
+        width: 50px;
+        height: 45px;
+        margin: 3px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>Calculator</h2>
+
+    <input type="text" id="display" readonly>
+
+    <br>
+
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="append('/')">/</button>
+    <button onclick="append('*')">*</button>
+    <button onclick="removeLast()">DEL</button>
+
+    <br>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('-')">-</button>
+
+    <br>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('+')">+</button>
+
+    <br>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="calculate()">=</button>
+
+    <br>
+
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function append(value) {
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function removeLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            if (!/^[0-9+\-*/.() ]+$/.test(display.value)) {
+                throw new Error("Invalid");
+            }
+
+            let result = Function(
+                '"use strict"; return (' + display.value + ')'
+            )();
+
+            display.value = Number.isFinite(result) ? result : "Error";
+        } catch {
+            display.value = "Error";
+        }
+    }
+</script>
+
+
+</body> </html>
